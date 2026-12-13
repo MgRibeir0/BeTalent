@@ -1,114 +1,48 @@
+# BeTalent — Employee Directory
 
-# Teste prático BeTalent
+A front-end application that displays an employee table (photo, name, role, admission date, phone) with live search filtering by name, role, or phone. Date and phone formatting is handled on the client.
 
-Desafio Front-End – Tabela de Funcionários
+The layout is **mobile-first and responsive**: on mobile, employees render as accordion cards; on desktop, as an aligned data table.
 
-Esta aplicação foi desenvolvida para exibir uma tabela de funcionários com os seguintes dados:
+## Tech stack
 
-    Imagem (thumb do/a usuário/a)
-    Nome
-    Cargo
-    Data de Admissão
-    Telefone
+- **React 19** + **TypeScript**
+- **Vite 6** for dev/build
+- **Bun** as package manager (see [BUN.md](./BUN.md) for why)
+- **CSS Modules** for locally scoped styles
+- **json-server** as a mock REST API over `db.json`
 
-Além disso, o projeto permite a pesquisa na tabela por meio de um input, filtrando os funcionários por cargo, nome e telefone. As formatações de datas e telefones são realizadas no front-end.
+## Running locally
 
-A aplicação possui um layout responsivo com abordagem mobile-first, onde no mobile os dados são apresentados em formato de cards com accordion e, no desktop, são exibidos em um layout de tabela alinhada.
+Prerequisites: Git, Node.js 18+, and [Bun](https://bun.sh/) (npm/yarn also work).
 
-# Pré-requisitos
-
-Para rodar o projeto, você precisará ter instalado em sua máquina:
-
-- Git – para clonar o repositório.
-
-- Node.js – versão recomendada 18 ou superior.
-
-- [Bun](https://bun.sh/) (ou algum outro gerenciador de pacotes como npm ou yarn)
-
-Para saber o motivo de usar Bun, escrevi sobre a escolha [aqui](./BUN.md)
-
-- Json-server – `bun add json-server` (ou com outros gerenciadores de pacote)
-# Instruções para Rodar a Aplicação
-
-1. Clone o repositório
-
-```
+```bash
 git clone https://github.com/MgRibeir0/BeTalent.git
 cd BeTalent
+bun install
 ```
 
-2. Instale as dependências
+Start the mock API:
 
-Se estiver usando bun:
-
-`bun install`
-
-Ou, alternativamente, se preferir Yarn ou npm:
-
-```
-yarn install
-# ou
-npm install
+```bash
+bunx json-server --watch db.json
 ```
 
-3. Inicie o json-server
+Start the app (in another terminal):
 
-`json-server --watch db.json`
-
-Caso tenha problemas, use um gerenciador de pacotes:
-
-Bun (Recomendado):
-
-`bunx json-server --watch db.json`
-
-npx:
-
-`npx json-server --watch db.json`
-
-yarn:
-
-`yarn json-server --watch db.json`
-
-4. Inicie a Aplicação
-
-`bun run dev`
-
-Ou, se estiver usando outro gerenciador:
-
-```
-npm run dev
-# ou
-yarn dev
+```bash
+bun run dev
 ```
 
-5. Acesse a aplicação
+Then open http://localhost:5173.
 
-Normalmente, ela estará na porta 5173:
+## Project structure
 
-`http://localhost:5173`
-
-Caso a porta esteja ocupada, confira o terminal.
-
+- `src/components/` — React components, each with its own `.module.css`
+- `src/styles/` — global styles and CSS reset
+- `public/` — static assets served as-is
+- `db.json` — mock employee data served by json-server
 
 ---
 
-# Estrutura do projeto
-
-- public/: Aqui vivem todos os arquivos que serão utilizados pela aplicação e necessitam de acesso direto e sem compilação. (E.g. favicon)
-
-- /src: Aqui é onde vive o código React do projeto, aqui estão os componentes, estilos e tipos
-
-- /src/components: Aqui estão todos os componentes React que compõem o site. Cada componente possui um arquivo .tsx e um aquivo .module.css
-
-- /src/styles: Arquivos css globais e não específicos, como o reset do css e estilos globais.
-
----
-
-# Tecnologias Utilizadas
-
-- React.js – Biblioteca para construção da interface.
-- Typescript – Superset do Javascript que permite a inserção de tipos para garantir a consistencia dos dados.
-- Vite – Ferramenta de build e desenvolvimento rápido.
-- Bun – Gerenciador de pacotes moderno e ultra veloz escrito em Zig.
-- json-server – Pacote para servir os dados .json como uma API.
-- CSS Modules – Para escopo e organização dos estilos de maneira local, sem sobrescrever outros estilos.
+Built by [Matheus Godoi Ribeiro](https://github.com/MgRibeir0) as a front-end technical challenge.
